@@ -1,0 +1,1 @@
+"""GhostRecon local socket inventory."""

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GhostRecon · Port overview</title>
+  <link rel="icon" href="/ghost.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="#overview"><img src="/ghost.svg" alt="" width="36" height="36">GhostRecon</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview"><i data-icon="grid"></i>Overview</a>
+        <a href="#changes"><i data-icon="activity"></i>Changes<span id="delta" hidden></span></a>
+        <a href="#baseline"><i data-icon="shield"></i>Baseline</a>
+      </nav>
+      <div class="tools">
+        <span class="status"><span class="dot"></span>Local only</span>
+        <button class="plain" id="theme" aria-label="Toggle color theme" title="Toggle color theme"><i data-icon="sun"></i></button>
+        <button class="plain" id="help" aria-label="Dashboard help" title="Dashboard help"><i data-icon="help"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="heading">
+      <div>
+        <h1 id="title">Port overview</h1>
+        <div class="sub"><i data-icon="monitor"></i><span id="host">This device</span><span class="bullet">·</span><span id="time">Reading listeners…</span></div>
+      </div>
+      <div class="actions">
+        <div class="popup">
+          <button id="export" aria-expanded="false" aria-controls="formats" disabled><i data-icon="download"></i>Export<i data-icon="down"></i></button>
+          <div id="formats" class="menu" hidden>
+            <small>Filtered rows</small>
+            <button id="csv">Download CSV</button>
+            <button id="json">Download JSON</button>
+          </div>
+        </div>
+        <button id="refresh" class="primary"><i data-icon="refresh"></i>Refresh</button>
+      </div>
+    </section>
+    <p id="error" role="alert" hidden></p>
+    <section class="cards" aria-label="Listener summary">
+      <article class="total">
+        <svg id="radar" viewBox="0 0 260 220" aria-hidden="true"></svg>
+        <h2><i data-icon="radio"></i>TCP listeners</h2>
+        <strong id="count">—</strong>
+        <div id="unique">Unique ports</div>
+      </article>
+      <article>
+        <h2>Bind scope<button aria-label="Explain bind scope" title="Explain bind scope" id="scopeInfo" class="plain"><i data-icon="info"></i></button></h2>
+        <div class="scope-body">
+          <svg id="ring" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <div id="legend"></div>
+        </div>
+      </article>
+      <article>
+        <h2>IP versions</h2>
+        <div id="versions"></div>
+      </article>
+    </section>
+    <section id="baselineBox" hidden>
+      <div><h2 id="baselineTitle"></h2><p id="baselineText"></p></div>
+      <div class="actions">
+        <button id="clear" hidden>Clear</button>
+        <button id="save" class="primary"><i data-icon="shield"></i><span>Save baseline</span></button>
+      </div>
+    </section>
+    <section class="panel" id="panel">
+      <div class="toolbar">
+        <h2><span id="tableTitle">Listeners</span><span id="resultCount">0</span></h2>
+        <div class="actions">
+          <label class="search"><i data-icon="search"></i>
+            <input id="search" type="search" placeholder="Search port, process, address…" aria-label="Search listeners">
+            <kbd>/</kbd>
+          </label>
+          <div class="popup">
+            <button id="filter" aria-expanded="false" aria-controls="filters"><i data-icon="filter"></i>Filters<span id="activeFilters" hidden></span></button>
+            <div id="filters" class="menu" hidden>
+              <label>Bind scope<select id="scope"><option value="">All scopes</option><option>All interfaces</option><option>Loopback</option><option>Specific IP</option></select></label>
+              <label>IP version<select id="family"><option value="">All versions</option><option>IPv4</option><option>IPv6</option></select></label>
+              <button id="reset">Reset filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll">
+        <table aria-label="Listener inventory"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+      <div id="empty" hidden><h3></h3><p></p><button id="clearSearch">Clear search and filters</button></div>
+      <footer>
+        <span id="range" aria-live="polite"></span>
+        <div class="actions">
+          <select id="size" aria-label="Rows per page"><option value="10">10 rows</option><option value="25">25 rows</option><option value="50">50 rows</option></select>
+          <button id="prev" aria-label="Previous page"><i data-icon="left"></i></button>
+          <span id="page"></span>
+          <button id="next" aria-label="Next page"><i data-icon="right"></i></button>
+        </div>
+      </footer>
+    </section>
+    <p id="note">Service names are port-based hints. Bind scope alone cannot confirm network reachability.</p>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="plain" id="close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ghostrecon"
+version = "0.2.0"
+description = "Local TCP listener dashboard and snapshot comparison"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["psutil>=5.9.8"]
+
+[project.optional-dependencies]
+cli = ["rich>=13.9.4"]
+
+[project.scripts]
+ghostrecon = "ghostrecon.dashboard:main"
+
+[tool.setuptools]
+packages = ["ghostrecon"]
+
+[tool.setuptools.package-data]
+ghostrecon = ["static/*"]
+
+[tool.pyright]
+include = ["ghostrecon", "tests", "*.py"]
+typeCheckingMode = "basic"
